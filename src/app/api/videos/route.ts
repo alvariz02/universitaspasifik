@@ -58,7 +58,7 @@ async function handlePOST(request: NextRequest) {
     }
 
     // Generate thumbnail URL
-    const thumbnail = `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`
+    const thumbnail = `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`
 
     const video = await prisma.video.create({
       data: {

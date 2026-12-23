@@ -261,6 +261,18 @@ model Statistic {
   updatedAt    DateTime  @updatedAt
 }
 
+model Flyer {
+  id            Int      @id @default(autoincrement())
+  title         String
+  imageUrl      String
+  orderPosition Int      @default(0)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([isActive, orderPosition])
+}
+
 // Tabel: videos (Video Kegiatan Kampus)
 model Video {
   id          Int       @id @default(autoincrement())

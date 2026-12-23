@@ -21,6 +21,11 @@ const QuickStats = dynamic(() => import('@/components/home/QuickStats'), {
   ssr: true
 })
 
+const HomeFlyers = dynamic(() => import('@/components/home/HomeFlyers'), {
+  loading: () => <div className="h-96 bg-gray-100 animate-pulse" />,
+  ssr: true
+})
+
 const CampusMagazine = dynamic(() => import('@/components/home/CampusMagazine'), {
   loading: () => <div className="h-96 bg-gray-100 animate-pulse" />,
   ssr: false
@@ -45,7 +50,7 @@ async function fetchHomeData() {
 }
 export default function HomeClient() {
   const { data, loading, error, refetch } = useCache(
-    'home-page-data-v2',
+    'home-page-data-v3',
     fetchHomeData,
     [] // No dependencies, only load once
   )
@@ -91,6 +96,7 @@ export default function HomeClient() {
       <main className="flex-1">
         <HeroSlider slides={data?.sliders || []} />
         <QuickStats statistics={data?.statistics || []} />
+        <HomeFlyers flyers={data?.flyers || []} />
         <AdmissionsSection admissions={data?.admissions || []} />
         <CampusMagazine
           news={data?.news || []}

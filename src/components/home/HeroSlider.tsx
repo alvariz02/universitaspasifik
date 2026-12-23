@@ -93,6 +93,7 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
             priority={isFirstSlide}
             sizes="100vw"
             quality={75}
+            unoptimized
             className="object-cover"
           />
 
@@ -139,4 +140,3 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
     </section>
   )
 }
-

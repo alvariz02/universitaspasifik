@@ -282,7 +282,7 @@ export default function Header() {
                       </div>
                       {[
                         { href: "https://lppm.univpasifik.ac.id/", label: "LPPM", desc: "Lembaga Penelitian dan Pengabdian kepada Masyarakat" },
-                        { href: "/pengabdian", label: "LPM", desc: "Lembaga penjaminan mutu" }
+                        { href: "https://spmi-lpm.univpasifik.ac.id/", label: "LPM", desc: "Lembaga penjaminan mutu" }
                       ].map((item) => (
                         <NavigationMenuLink key={item.href} asChild>
                           <Link href={item.href} className="block select-none space-y-2 rounded-xl p-4 hover:bg-gradient-to-r hover:from-unipas-primary/10 hover:to-unipas-accent/10 transition-all duration-300 group">

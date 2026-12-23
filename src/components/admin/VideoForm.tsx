@@ -64,7 +64,7 @@ export default function VideoForm({ open, onClose, onSubmit, initialData }: Vide
     
     const youtubeId = extractYouTubeId(url)
     if (youtubeId) {
-      const thumbnail = `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`
+      const thumbnail = `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`
       setPreviewThumbnail(thumbnail)
     } else {
       setPreviewThumbnail(null)

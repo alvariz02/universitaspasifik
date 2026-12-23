@@ -47,6 +47,7 @@ const navigation = [
   { name: 'Fasilitas', href: '/admin/facilities', icon: Building2 },
   { name: 'Staff', href: '/admin/staff', icon: Users },
   { name: 'Galeri', href: '/admin/galleries', icon: ImageIcon },
+  { name: 'Flyer Ucapan', href: '/admin/flyers', icon: ImageIcon },
   { name: 'Kontak', href: '/admin/contact', icon: Mail },
   { name: 'Penelitian', href: '/admin/manage/research', icon: BookOpen },
   { name: 'Halaman Website', href: '/admin/manage/pages', icon: FileText },

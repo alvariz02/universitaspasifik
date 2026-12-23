@@ -68,7 +68,7 @@ async function handlePUT(
       }
       updateData.youtubeUrl = youtubeUrl
       updateData.youtubeId = youtubeId
-      updateData.thumbnail = `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`
+      updateData.thumbnail = `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`
     }
 
     const video = await prisma.video.update({

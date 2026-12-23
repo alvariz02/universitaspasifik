@@ -64,6 +64,19 @@ CREATE TABLE IF NOT EXISTS "MediaAsset" (
 );
 
 -- CreateTable
+CREATE TABLE IF NOT EXISTS "Flyer" (
+    "id" SERIAL NOT NULL,
+    "title" TEXT NOT NULL,
+    "imageUrl" TEXT NOT NULL,
+    "orderPosition" INTEGER NOT NULL DEFAULT 0,
+    "isActive" BOOLEAN NOT NULL DEFAULT true,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Flyer_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE IF NOT EXISTS "ContentRevision" (
     "id" SERIAL NOT NULL,
     "resource" TEXT NOT NULL,
@@ -97,6 +110,9 @@ CREATE INDEX IF NOT EXISTS "Applicant_status_createdAt_idx" ON "Applicant"("stat
 
 -- CreateIndex
 CREATE UNIQUE INDEX IF NOT EXISTS "MediaAsset_url_key" ON "MediaAsset"("url");
+
+-- CreateIndex
+CREATE INDEX IF NOT EXISTS "Flyer_isActive_orderPosition_idx" ON "Flyer"("isActive", "orderPosition");
 
 -- CreateIndex
 CREATE INDEX IF NOT EXISTS "ContentRevision_resource_recordId_createdAt_idx" ON "ContentRevision"("resource", "recordId", "createdAt");
