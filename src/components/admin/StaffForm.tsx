@@ -251,7 +251,7 @@ export default function StaffForm({
                   <Label htmlFor="phone" className="text-unipas-primary font-medium">Telepon</Label>
                   <Input
                     id="phone"
-                    placeholder="08123456789"
+                    placeholder="+62 812-3456-789"
                     {...register('phone')}
                     className="border-unipas-primary/30 focus:border-unipas-primary"
                   />

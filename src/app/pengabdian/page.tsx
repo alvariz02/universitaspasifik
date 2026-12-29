@@ -479,8 +479,7 @@ export default function PengabdianPage() {
                   <h3 className="font-bold mb-3">Kontak</h3>
                   <p className="text-sm text-white/80">
                     Email: pengabdian@unipas.ac.id<br />
-                    Telepon: (0921) 123-4567<br />
-                    WhatsApp: +62 821-xxxx-xxxx
+                    Telepon / WhatsApp: +62 812-3456-789
                   </p>
                 </div>
               </div>

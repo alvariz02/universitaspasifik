@@ -73,6 +73,7 @@
 
   --ui-navy: var(--unipas-primary);
   --ui-yellow: #FFC107;
+  --unipas-gold: #b78a36;
 
   /* Custom UI Colors - Unipas Theme */
   --unipas-primary: hsl(217 91% 26%);
@@ -144,20 +145,46 @@
 @layer components {
   .site-container { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1rem; }
   .public-page { min-width: 0; overflow-x: clip; background: var(--background); }
-  .page-hero { background: linear-gradient(120deg, var(--unipas-primary), #123f7a); color: white; padding-block: 3rem; text-align: center; }
-  .page-title { font-size: clamp(1.875rem, 4vw, 3rem); font-weight: 700; line-height: 1.2; letter-spacing: -.025em; overflow-wrap: anywhere; }
-  .section-title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+  .page-hero { position: relative; border-bottom: 4px solid var(--unipas-gold); background: var(--unipas-primary); color: white; padding-block: 2.5rem; text-align: center; }
+  .page-title { font-size: clamp(1.875rem, 4vw, 3rem); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+  .section-title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; line-height: 1.3; }
   .site-section { padding-block: 3rem; }
-  .site-card { border: 1px solid var(--border); border-radius: 1rem; background: var(--card); box-shadow: 0 2px 8px rgb(15 23 42 / .04); }
+  .site-card { border: 1px solid var(--border); border-radius: .75rem; background: var(--card); box-shadow: 0 1px 3px rgb(15 23 42 / .04); }
   .admin-page { background: var(--background); }
-  .admin-title { font-size: clamp(1.5rem, 2.5vw, 1.875rem); line-height: 1.3; font-weight: 700; letter-spacing: -.02em; color: var(--unipas-primary); }
-  .admin-page-header { border: 1px solid var(--border); border-radius: 1rem; background: var(--card); padding: 1.5rem; color: var(--foreground); box-shadow: 0 2px 8px rgb(15 23 42 / .04); }
+  .admin-title { font-size: clamp(1.5rem, 2.5vw, 1.875rem); line-height: 1.3; font-weight: 600; color: var(--unipas-primary); }
+  .admin-page-header { border: 1px solid var(--border); border-radius: .75rem; background: var(--card); padding: 1.5rem; color: var(--foreground); box-shadow: 0 1px 3px rgb(15 23 42 / .04); }
   @media (min-width: 640px) { .site-container { padding-inline: 1.5rem; } }
-  @media (min-width: 1024px) { .site-container { padding-inline: 2rem; } .page-hero { padding-block: 4rem; } .site-section { padding-block: 4rem; } }
+  @media (min-width: 1024px) { .site-container { padding-inline: 2rem; } .page-hero { padding-block: 3rem; } .site-section { padding-block: 4rem; } }
 }
 
 /* Header descriptions remain readable in the shared light admin header. */
 .admin-page-header p { color: var(--muted-foreground); }
+
+.public-page :where(h1, h2, h3) { font-weight: 600; }
+.public-page :where(.font-black, .font-extrabold, .font-bold) { font-weight: 600; }
+.admin-page :where(.font-black, .font-extrabold, .font-bold) { font-weight: 600; }
+.public-page :where(.uppercase.tracking-widest, .uppercase.tracking-wide, .tracking-widest) {
+  letter-spacing: .04em;
+}
+:where(.public-page, .admin-page) :where(button, a, input, select, textarea) {
+  transition-duration: 160ms;
+}
+
+.site-header { box-shadow: 0 1px 3px rgb(15 23 42 / .08); }
+.site-header-bar { background-color: var(--unipas-primary); }
+.site-header [class*="bg-gradient"]:not([class*="hover:bg-gradient"]) {
+  background-image: none !important;
+  background-color: var(--muted);
+}
+.site-header [class*="hover:bg-gradient"]:hover {
+  background-image: none !important;
+  background-color: var(--muted);
+}
+.site-header [class*="shadow-2xl"],
+.site-header [class*="shadow-xl"] {
+  box-shadow: 0 10px 24px rgb(15 23 42 / .12);
+}
+.site-header [class*="hover:scale-"]:hover { transform: none; }
 
 
 /* Utility classes for text truncation */

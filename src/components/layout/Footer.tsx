@@ -78,7 +78,9 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-unipas-accent shrink-0" />
-                <span>(0921) 123456</span>
+                <a href="tel:+628123456789" className="hover:text-unipas-accent">
+                  +62 812-3456-789
+                </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-unipas-accent shrink-0" />

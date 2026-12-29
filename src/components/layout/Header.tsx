@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useState } from 'react'
-import { Search, Menu, X, ChevronDown, MapPin, Phone, Mail, Globe, Zap } from 'lucide-react'
+import { Search, Menu, X, ChevronDown, MapPin, Phone, Globe, Zap } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { motion } from 'framer-motion'
 import {
@@ -19,16 +19,10 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/80 shadow-lg">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-20 -right-20 w-40 h-40 bg-unipas-primary/5 rounded-full blur-2xl"></div>
-        <div className="absolute -bottom-20 -left-20 w-32 h-32 bg-unipas-accent/5 rounded-full blur-xl"></div>
-      </div>
-
+    <header className="site-header sticky top-0 z-50 w-full border-b bg-white shadow-sm">
       <div className="relative z-10">
         {/* Modern Top Bar */}
-        <div className="bg-gradient-to-r from-unipas-primary via-unipas-accent to-unipas-primary text-white">
+        <div className="site-header-bar bg-unipas-primary text-white">
           <div className="site-container">
             {/* Desktop Top Bar */}
             <div className="hidden md:flex justify-between items-center py-3 text-sm">
@@ -64,13 +58,9 @@ export default function Header() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="flex items-center gap-3"
               >
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                  className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center"
-                >
+                <div className="w-8 h-8 bg-white/15 rounded-full flex items-center justify-center">
                   <Globe className="h-4 w-4 text-white" />
-                </motion.div>
+                </div>
                 <span className="text-sm font-bold">Universitas Pasifik</span>
               </motion.div>
             </div>
@@ -86,8 +76,7 @@ export default function Header() {
                 transition={{ duration: 0.3 }}
                 className="relative flex-shrink-0 mr-3"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-unipas-primary to-unipas-accent rounded-2xl blur-lg opacity-20 group-hover:opacity-30 transition-opacity"></div>
-                <div className="relative bg-white rounded-2xl p-3 shadow-lg group-hover:shadow-xl transition-shadow">
+                <div className="relative bg-white rounded-xl border border-slate-200 p-2">
                   <Image
                     src="/logo-unipas02.png"
                     alt="Unipas Logo"
@@ -349,13 +338,9 @@ export default function Header() {
                   animate={{ opacity: 1, scale: 1 }}
                   className="flex items-center gap-3"
                 >
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                    className="w-10 h-10 bg-gradient-to-r from-unipas-primary to-unipas-accent rounded-xl flex items-center justify-center shadow-lg"
-                  >
+                  <div className="w-10 h-10 bg-unipas-primary rounded-lg flex items-center justify-center">
                     <Zap className="h-5 w-5 text-white" />
-                  </motion.div>
+                  </div>
                   <div>
                     <div className="font-black text-unipas-primary text-lg">Universitas Pasifik</div>
                     <div className="text-xs text-muted-foreground font-medium">Menu Navigasi</div>

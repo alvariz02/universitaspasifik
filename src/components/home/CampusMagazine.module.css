@@ -637,3 +637,9 @@
   transition:none}
 }
 
+.magazine :is(h1,h2,h3) {
+  font-weight:600;
+  letter-spacing:-.02em}
+.magazine :is(.eyebrow,.sectionNumber,.category,.readLink,.more,.smallLabel,.awardBadge) {
+  font-weight:600;
+  letter-spacing:.04em}

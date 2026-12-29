@@ -1,264 +1,83 @@
 import Link from 'next/link'
-import { ArrowRight, GraduationCap, BookOpen, Users, Zap, Target } from 'lucide-react'
+import { ArrowRight, BookOpen, GraduationCap, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { motion } from 'framer-motion'
+
+const features = [
+  {
+    icon: GraduationCap,
+    title: 'Pendidikan Berkualitas',
+    description: 'Kenali program dan informasi akademik Universitas Pasifik.',
+  },
+  {
+    icon: BookOpen,
+    title: 'Fasilitas Kampus',
+    description: 'Lihat fasilitas yang mendukung kegiatan belajar di kampus.',
+  },
+  {
+    icon: Users,
+    title: 'Kehidupan Kampus',
+    description: 'Ikuti berita, kegiatan, dan pencapaian sivitas akademika.',
+  },
+]
+
+const admissionPaths = [
+  { name: 'SNBP', desc: 'Seleksi Nasional Berbasis Prestasi' },
+  { name: 'SNBT', desc: 'Seleksi Nasional Berbasis Tes' },
+  { name: 'SIMAK UP', desc: 'Seleksi Mandiri Universitas Pasifik' },
+  { name: 'Pascasarjana', desc: 'Program Pascasarjana' },
+]
 
 export default function CTASection() {
-  const features = [
-    {
-      icon: <GraduationCap className="h-8 w-8" />,
-      title: 'Pendidikan Berkualitas',
-      description: 'Kurikulum modern dengan standar internasional'
-    },
-    {
-      icon: <BookOpen className="h-8 w-8" />,
-      title: 'Fasilitas Lengkap',
-      description: 'Laboratorium, perpustakaan, dan fasilitas modern'
-    },
-    {
-      icon: <Users className="h-8 w-8" />,
-      title: 'Lulusan Berkualitas',
-      description: 'Alumni sukses di berbagai bidang industri'
-    }
-  ]
-
-  const admissionPaths = [
-    { name: 'SNBP', desc: 'Seleksi Nasional Berbasis Prestasi' },
-    { name: 'SNBT', desc: 'Seleksi Nasional Berbasis Tes' },
-    { name: 'SIMAK UP', desc: 'Seleksi Mandiri Universitas Pasifik' },
-    { name: 'Pascasarjana', desc: 'Program Pascasarjana' }
-  ]
-
   return (
-    <section className="site-section relative overflow-hidden bg-gradient-to-br from-unipas-primary via-unipas-accent to-unipas-primary">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-white/5 rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-40 -left-40 w-60 h-60 bg-white/10 rounded-full blur-2xl"></div>
-        <div className="absolute top-20 left-1/4 w-32 h-32 bg-white/5 rounded-full blur-xl"></div>
-        
-        {/* Floating Particles */}
-        {[...Array(12)].map((_, i) => (
-          <motion.div
-            key={i}
-            animate={{
-              y: [0, -25, 0],
-              opacity: [0.2, 0.7, 0.2],
-            }}
-            transition={{
-              duration: 5 + i * 0.5,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-            className="absolute w-2 h-2 bg-white/40 rounded-full"
-            style={{
-              left: `${3 + i * 8}%`,
-              top: `${5 + (i % 6) * 15}%`,
-              animationDelay: `${i * 0.2}s`
-            }}
-          />
-        ))}
-
-        {/* Light Beams */}
-        {[...Array(4)].map((_, i) => (
-          <motion.div
-            key={i}
-            animate={{
-              opacity: [0.1, 0.3, 0.1],
-              scale: [1, 1.3, 1],
-            }}
-            transition={{
-              duration: 10 + i * 2,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-            className="absolute w-1 h-full bg-gradient-to-b from-transparent via-white/20 to-transparent"
-            style={{
-              left: `${15 + i * 25}%`,
-              animationDelay: `${i * 1.5}s`
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="site-container relative z-10">
-        {/* Main CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: -40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="max-w-5xl mx-auto text-center mb-20"
-        >
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-            className="inline-flex items-center gap-4 mb-8"
-          >
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              className="site-card w-20 h-20 bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30"
-            >
-              <Target className="h-10 w-10 text-white" />
-            </motion.div>
-            <div className="text-left">
-              <h2 className="section-title text-white">
-                Siap Bergabung dengan Keluarga Unipas?
-              </h2>
-            </div>
-          </motion.div>
-          
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto leading-relaxed"
-          >
-            Daftarkan diri Anda sekarang dan menjadi bagian dari Universitas Pasifik Morotai,
-            kampus maritim terbaik di Indonesia
-          </motion.p>
-          
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.6, duration: 0.8 }}
+    <section className="border-t-4 border-[#b78a36] bg-unipas-primary py-14 text-white md:py-16">
+      <div className="site-container">
+        <div className="mx-auto mb-12 max-w-3xl text-center">
+          <p className="mb-3 text-sm font-medium uppercase tracking-wide text-white/75">Penerimaan Mahasiswa</p>
+          <h2 className="section-title text-white">
+            Siap Bergabung dengan Keluarga Unipas?
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/85">
+            Temukan informasi penerimaan dan jalur pendaftaran Universitas Pasifik Morotai.
+          </p>
+          <Button
+            asChild
+            size="lg"
+            className="mt-7 bg-white text-unipas-primary hover:bg-slate-100"
           >
             <Link href="/penerimaan">
-              <Button
-                size="lg"
-                className="group bg-white text-unipas-primary hover:bg-white/90 font-black px-12 py-6 text-xl rounded-full shadow-2xl hover:shadow-3xl transform hover:scale-110 transition-all duration-500 border-2 border-white/30 backdrop-blur-sm"
-              >
-                <span className="flex items-center gap-4">
-                  <Zap className="h-6 w-6" />
-                  Daftar Sekarang
-                  <ArrowRight className="h-6 w-6 group-hover:translate-x-2 transition-transform duration-300" />
-                </span>
-              </Button>
+              Informasi Penerimaan
+              <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
             </Link>
-          </motion.div>
-        </motion.div>
+          </Button>
+        </div>
 
-        {/* Features Grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.8, duration: 0.8 }}
-          className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-20"
-        >
-          {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 60, scale: 0.9 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ 
-                delay: 1 + index * 0.2, 
-                duration: 0.8, 
-                ease: "easeOut" 
-              }}
-              whileHover={{ 
-                y: -15, 
-                scale: 1.05,
-                transition: { duration: 0.3 }
-              }}
-              className="group relative"
-            >
-              <div className="site-card bg-white/10 backdrop-blur-md p-8 hover:shadow-3xl transition-all duration-500 border border-white/20 hover:border-white/40">
-                {/* Animated Background */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-white/10"></div>
-                </div>
-
-                <motion.div
-                  initial={{ rotate: 0, scale: 0.8 }}
-                  whileInView={{ rotate: 360, scale: 1 }}
-                  transition={{ delay: 1.2 + index * 0.2, duration: 1 }}
-                  className="bg-gradient-to-br from-white/20 to-white/10 rounded-2xl w-20 h-20 flex items-center justify-center mx-auto mb-6 shadow-xl border border-white/30"
-                >
-                  <div className="text-white">
-                    {feature.icon}
-                  </div>
-                </motion.div>
-                
-                <motion.h3
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 1.4 + index * 0.2 }}
-                  className="text-2xl font-bold text-white text-center mb-4 group-hover:text-yellow-300 transition-colors duration-300"
-                >
-                  {feature.title}
-                </motion.h3>
-                
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 1.6 + index * 0.2 }}
-                  className="text-white/80 text-center leading-relaxed"
-                >
-                  {feature.description}
-                </motion.p>
-
-                {/* Hover Effects */}
-                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-yellow-300/50 to-transparent transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
-              </div>
-            </motion.div>
+        <div className="mb-12 grid gap-4 md:grid-cols-3">
+          {features.map(({ icon: Icon, title, description }) => (
+            <article key={title} className="rounded-lg border border-white/20 p-5">
+              <Icon aria-hidden="true" className="mb-4 h-6 w-6 text-[#f3d28b]" />
+              <h3 className="text-lg font-semibold">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/75">{description}</p>
+            </article>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Admission Paths */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 2, duration: 0.8 }}
-          className="text-center"
-        >
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 2.2, duration: 0.8 }}
-            className="text-white/80 text-lg mb-8 font-medium"
-          >
-            Jalur pendaftaran tersedia untuk berbagai jenjang pendidikan
-          </motion.p>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-            {admissionPaths.map((path, index) => (
-              <motion.div
+        <div>
+          <p className="mb-4 text-center text-sm text-white/75">
+            Pilih jalur pendaftaran yang sesuai
+          </p>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            {admissionPaths.map((path) => (
+              <Link
                 key={path.name}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 2.4 + index * 0.1, duration: 0.6 }}
-                whileHover={{ 
-                  scale: 1.05,
-                  transition: { duration: 0.3 }
-                }}
+                href="/penerimaan"
+                className="rounded-lg border border-white/20 px-4 py-4 text-center hover:bg-white/10 focus-visible:outline-white"
               >
-                <Link href="/penerimaan">
-                  <Button variant="outline" className="site-card w-full h-20 bg-white/10 backdrop-blur-md border-white/30 text-white hover:bg-white/20 hover:border-white/50 hover:scale-105 transition-all duration-300 group">
-                    <div className="flex flex-col items-center gap-2">
-                      <span className="font-bold text-lg group-hover:text-yellow-300 transition-colors duration-300">
-                        {path.name}
-                      </span>
-                      <span className="text-xs text-white/70 group-hover:text-white/90 transition-colors duration-300">
-                        {path.desc}
-                      </span>
-                    </div>
-                  </Button>
-                </Link>
-              </motion.div>
+                <span className="block font-semibold">{path.name}</span>
+                <span className="mt-1 block text-xs leading-relaxed text-white/70">{path.desc}</span>
+              </Link>
             ))}
           </div>
-        </motion.div>
-
+        </div>
       </div>
     </section>
   )

@@ -195,8 +195,8 @@ export default function KontakPage() {
                       </div>
                       <div>
                         <h3 className="font-bold text-unipas-primary mb-1">Telepon</h3>
-                        <a href="tel:+62217863423" className="text-muted-foreground hover:text-unipas-primary">
-                          (021) 7863423
+                        <a href="tel:+628123456789" className="text-muted-foreground hover:text-unipas-primary">
+                          +62 812-3456-789
                         </a>
                       </div>
                     </div>

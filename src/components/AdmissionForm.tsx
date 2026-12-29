@@ -158,7 +158,7 @@ export default function AdmissionForm() {
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    placeholder="0812-3456-7890"
+                    placeholder="+62 812-3456-789"
                     className="pl-10"
                     required
                   />

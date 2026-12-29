@@ -5,7 +5,7 @@ import { ChevronRight } from 'lucide-react'
 export default function PageHero({ title, description, children }: { title: ReactNode; description?: ReactNode; children?: ReactNode }) {
   return <section className="page-hero">
     <div className="site-container">
-      <nav aria-label="Breadcrumb" className="mb-6 flex items-center justify-center gap-2 text-sm text-white/75">
+      <nav aria-label="Breadcrumb" className="mb-5 flex items-center justify-center gap-2 text-sm text-white/75">
         <Link href="/" className="rounded hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4">Beranda</Link>
         <ChevronRight aria-hidden="true" className="h-4 w-4" /><span>Universitas Pasifik</span>
       </nav>

@@ -183,7 +183,7 @@ export default function FacultyForm({ open, onClose, onSubmit, initialData }: Fa
                   <Input
                     id="contactPhone"
                     {...register('contactPhone')}
-                    placeholder="(0921) 123456"
+                    placeholder="+62 812-3456-789"
                     className="border-unipas-primary/20 focus:border-unipas-accent"
                   />
                 </div>

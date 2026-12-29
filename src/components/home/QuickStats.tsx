@@ -1,15 +1,6 @@
 'use client'
 
-import React from 'react'
-import {
-  Users,
-  Building2,
-  BookOpen,
-  GraduationCap,
-  TrendingUp,
-  Award,
-  Globe,
-} from 'lucide-react'
+import { TrendingUp } from 'lucide-react'
 
 interface Statistic {
   id: number
@@ -25,84 +16,29 @@ interface QuickStatsProps {
 }
 
 export default function QuickStats({ statistics }: QuickStatsProps) {
-  const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-    Users,
-    Building2,
-    BookOpen,
-    GraduationCap,
-    TrendingUp,
-    Award,
-    Globe,
-  }
-
-  const getIcon = (iconName?: string) => {
-    const Icon = iconName ? iconMap[iconName] || Users : Users
-    return <Icon className="h-6 w-6" />
-  }
-
   return (
-    <section className="relative py-4 bg-black text-white overflow-hidden min-h-[160px]">
-
-      {/* Background Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(79,70,229,0.25),transparent_40%),radial-gradient(circle_at_80%_70%,rgba(14,165,233,0.25),transparent_40%)]"></div>
-
-      <div className="relative max-w-7xl mx-auto px-6">
-
-        {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-
+    <section className="bg-slate-50 py-6 md:py-8">
+      <div className="site-container">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           {statistics.map((stat) => (
-            <div key={stat.id} className="group relative">
-
-              {/* Card */}
-              <div className="site-card relative bg-white/5 backdrop-blur-xl border border-white/10 p-5 md:p-6 text-center overflow-hidden transition-all duration-500 hover:border-indigo-500/40 hover:shadow-[0_0_40px_rgba(99,102,241,0.3)]">
-
-                {/* Icon Orb */}
-                <div className="relative flex justify-center mb-4">
-
-                  {/* Outer Glow Ring */}
-                  <div className="absolute w-16 h-16 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 blur-xl opacity-50 group-hover:opacity-80 transition-all duration-500"></div>
-
-                  {/* Glass Circle */}
-                  <div className="relative w-14 h-14 rounded-full bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-500">
-                    <div className="absolute inset-0 bg-white/20 rounded-full blur-md"></div>
-                    <div className="relative text-white">
-                      {getIcon(stat.icon)}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Value */}
-                <div className="flex justify-center items-end gap-2 mb-2">
-                  <span className="text-3xl md:text-4xl font-bold tracking-tight">
+            <article key={stat.id} className="site-card relative overflow-hidden p-4 text-left md:p-5">
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-[#b78a36]" />
+              <div className="mb-1 flex items-baseline gap-2">
+                <span className="text-2xl font-semibold leading-none text-unipas-primary md:text-3xl">
                     {stat.value}
+                </span>
+                {stat.trend && (
+                  <span className="inline-flex items-center text-xs text-emerald-700">
+                    <TrendingUp aria-hidden="true" className="mr-1 h-3 w-3" />
+                    {stat.trend}
                   </span>
-                  {stat.trend && (
-                    <span className="text-sm text-green-400 flex items-center">
-                      <TrendingUp className="h-4 w-4 mr-1" />
-                      {stat.trend}
-                    </span>
-                  )}
-                </div>
-
-                {/* Label */}
-                <h3 className="text-base font-medium text-gray-300 group-hover:text-white transition-colors duration-300">
-                  {stat.label}
-                </h3>
-
-                {/* Description */}
-                {stat.description && (
-                  <p className="mt-2 text-sm text-gray-500">
-                    {stat.description}
-                  </p>
                 )}
-
               </div>
-            </div>
+              <h3 className="text-sm font-medium leading-snug text-slate-600 md:text-base">{stat.label}</h3>
+              {stat.description && <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{stat.description}</p>}
+            </article>
           ))}
-
         </div>
-
       </div>
     </section>
   )

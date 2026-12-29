@@ -93,7 +93,7 @@ export default function HomeClient() {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      <main className="flex-1">
+      <main className="public-page flex-1">
         <HeroSlider slides={data?.sliders || []} />
         <QuickStats statistics={data?.statistics || []} />
         <HomeFlyers flyers={data?.flyers || []} />

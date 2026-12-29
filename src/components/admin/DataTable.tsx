@@ -73,7 +73,7 @@ export default function DataTable({
           </div>
         )}
         {onAdd && (
-          <Button onClick={onAdd} className="bg-gradient-to-r from-unipas-primary to-unipas-accent text-white hover:from-unipas-accent hover:to-unipas-primary shadow-lg hover:shadow-xl transition-all duration-300">
+          <Button onClick={onAdd} className="bg-unipas-primary text-white hover:bg-unipas-accent">
             <Plus className="h-4 w-4 mr-2" />
             {addButtonText}
           </Button>
@@ -81,7 +81,7 @@ export default function DataTable({
       </div>
 
       {/* Table */}
-      <div className="site-card border border-unipas-primary/20 bg-white overflow-x-auto">
+      <div className="site-card overflow-x-auto">
         <div className="min-w-[800px]">
           <Table>
           <TableHeader>
@@ -159,7 +159,7 @@ export default function DataTable({
       </div>
 
       {/* Pagination info */}
-      <div className="site-card text-sm text-unipas-text bg-white px-4 py-2 border border-unipas-primary/20">
+      <div className="site-card text-sm text-unipas-text px-4 py-2">
         Menampilkan {filteredData.length} dari {tableData.length} data
       </div>
     </div>

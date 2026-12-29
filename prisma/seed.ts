@@ -3,10 +3,10 @@ import { PrismaClient } from '@prisma/client'
 const prisma = new PrismaClient()
 
 async function main() {
-  console.log('🌱 Seeding database with Universitas Pasifik Morotai data...')
+  console.log('ðŸŒ± Seeding database with Universitas Pasifik Morotai data...')
 
   // Seed Faculties
-  console.log('📚 Creating faculties...')
+  console.log('ðŸ“š Creating faculties...')
   const facultyPerikanan = await prisma.faculty.create({
     data: {
       name: 'Fakultas Perikanan dan Kelautan',
@@ -17,7 +17,7 @@ async function main() {
       establishedYear: 2013,
       imageUrl: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800',
       contactEmail: 'faperikan@unipas.ac.id',
-      contactPhone: '(0921) 123456',
+      contactPhone: '+62 812-3456-789',
       websiteUrl: 'https://faperikan.unipas.ac.id'
     }
   })
@@ -32,7 +32,7 @@ async function main() {
       establishedYear: 2013,
       imageUrl: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800',
       contactEmail: 'fmipa@unipas.ac.id',
-      contactPhone: '(0921) 123457',
+      contactPhone: '+62 812-3456-789',
       websiteUrl: 'https://fmipa.unipas.ac.id'
     }
   })
@@ -47,7 +47,7 @@ async function main() {
       establishedYear: 2013,
       imageUrl: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800',
       contactEmail: 'ft@unipas.ac.id',
-      contactPhone: '(0921) 123458',
+      contactPhone: '+62 812-3456-789',
       websiteUrl: 'https://ft.unipas.ac.id'
     }
   })
@@ -62,7 +62,7 @@ async function main() {
       establishedYear: 2013,
       imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800',
       contactEmail: 'fe@unipas.ac.id',
-      contactPhone: '(0921) 123459',
+      contactPhone: '+62 812-3456-789',
       websiteUrl: 'https://fe.unipas.ac.id'
     }
   })
@@ -77,7 +77,7 @@ async function main() {
       establishedYear: 2013,
       imageUrl: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800',
       contactEmail: 'fisip@unipas.ac.id',
-      contactPhone: '(0921) 123460',
+      contactPhone: '+62 812-3456-789',
       websiteUrl: 'https://fisip.unipas.ac.id'
     }
   })
@@ -92,13 +92,13 @@ async function main() {
       establishedYear: 2013,
       imageUrl: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800',
       contactEmail: 'fkip@unipas.ac.id',
-      contactPhone: '(0921) 123461',
+      contactPhone: '+62 812-3456-789',
       websiteUrl: 'https://fkip.unipas.ac.id'
     }
   })
 
   // Seed Departments
-  console.log('🎓 Creating departments...')
+  console.log('ðŸŽ“ Creating departments...')
   await Promise.all([
     // Fakultas Perikanan dan Kelautan
     prisma.department.create({
@@ -235,7 +235,7 @@ async function main() {
   ])
 
   // Seed Staff (Dosen)
-  console.log('👨‍🏫 Creating staff...')
+  console.log('ðŸ‘¨â€ðŸ« Creating staff...')
   const deanPerikanan = await prisma.staff.create({
     data: {
       name: 'Prof. Dr. Ir. H. Budi Santoso, M.Si',
@@ -243,7 +243,7 @@ async function main() {
       position: 'Dekan',
       facultyId: facultyPerikanan.id,
       email: 'dean.faperikan@unipas.ac.id',
-      phone: '(0921) 123456',
+      phone: '+62 812-3456-789',
       photoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400',
       bio: 'Profesor di bidang teknologi perikanan dengan pengalaman lebih dari 20 tahun.',
       researchInterest: 'Teknologi Pengolahan Hasil Perikanan, Akuakultur',
@@ -258,7 +258,7 @@ async function main() {
       position: 'Dekan',
       facultyId: facultyMipa.id,
       email: 'dean.fmipa@unipas.ac.id',
-      phone: '(0921) 123457',
+      phone: '+62 812-3456-789',
       photoUrl: 'https://images.unsplash.com/photo-1494790108755-2616b332c5ca?w=400',
       bio: 'Doktor di bidang matematika terapan dengan fokus pada pemodelan matematis.',
       researchInterest: 'Matematika Terapan, Statistika, Pemodelan',
@@ -273,7 +273,7 @@ async function main() {
       position: 'Dekan',
       facultyId: facultyTeknik.id,
       email: 'dean.ft@unipas.ac.id',
-      phone: '(0921) 123458',
+      phone: '+62 812-3456-789',
       photoUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400',
       bio: 'Profesor teknik dengan spesialisasi dalam rekayasa struktur dan material.',
       researchInterest: 'Teknik Sipil, Material Konstruksi, Rekayasa Struktur',
@@ -288,7 +288,7 @@ async function main() {
       position: 'Dekan',
       facultyId: facultyEkonomi.id,
       email: 'dean.fe@unipas.ac.id',
-      phone: '(0921) 123459',
+      phone: '+62 812-3456-789',
       photoUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400',
       bio: 'Doktor ekonomi dengan keahlian dalam manajemen keuangan dan perbankan.',
       researchInterest: 'Manajemen Keuangan, Akuntansi, Perbankan',
@@ -303,7 +303,7 @@ async function main() {
       position: 'Dekan',
       facultyId: facultyFisip.id,
       email: 'dean.fisip@unipas.ac.id',
-      phone: '(0921) 123460',
+      phone: '+62 812-3456-789',
       photoUrl: 'https://images.unsplash.com/photo-1557862921-37829c790f19?w=400',
       bio: 'Doktor ilmu sosial dengan fokus pada administrasi publik dan kebijakan.',
       researchInterest: 'Ilmu Administrasi, Kebijakan Publik, Manajemen Pemerintahan',
@@ -318,7 +318,7 @@ async function main() {
       position: 'Dekan',
       facultyId: facultyFkip.id,
       email: 'dean.fkip@unipas.ac.id',
-      phone: '(0921) 123461',
+      phone: '+62 812-3456-789',
       photoUrl: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400',
       bio: 'Profesor pendidikan dengan spesialisasi dalam kurikulum dan pembelajaran.',
       researchInterest: 'Kurikulum, Teknologi Pendidikan, Psikologi Pendidikan',
@@ -337,7 +337,7 @@ async function main() {
         departmentId: departments.find(d => d.name === 'Ilmu Kelautan')?.id,
         facultyId: facultyPerikanan.id,
         email: 'kaprodi.ilmu-kelautan@unipas.ac.id',
-        phone: '(0921) 123462',
+        phone: '+62 812-3456-789',
         photoUrl: 'https://images.unsplash.com/photo-1552058544-f2b08422138a?w=400',
         bio: 'Doktor ilmu kelautan dengan spesialisasi oseanografi.',
         researchInterest: 'Oseanografi, Ekosistem Laut, Konservasi Kelautan'
@@ -351,7 +351,7 @@ async function main() {
         departmentId: departments.find(d => d.name === 'Teknologi Hasil Perikanan')?.id,
         facultyId: facultyPerikanan.id,
         email: 'kaprodi.thp@unipas.ac.id',
-        phone: '(0921) 123463',
+        phone: '+62 812-3456-789',
         photoUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400',
         bio: 'Doktor teknologi pangan dengan fokus pada pengolahan hasil perikanan.',
         researchInterest: 'Teknologi Pangan, Pengolahan Hasil Perikanan, Keamanan Pangan'
@@ -365,7 +365,7 @@ async function main() {
         departmentId: departments.find(d => d.name === 'Matematika')?.id,
         facultyId: facultyMipa.id,
         email: 'kaprodi.matematika@unipas.ac.id',
-        phone: '(0921) 123464',
+        phone: '+62 812-3456-789',
         photoUrl: 'https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=400',
         bio: 'Doktor matematika dengan spesialisasi aljabar dan teori bilangan.',
         researchInterest: 'Aljabar, Teori Bilangan, Matematika Diskrit'
@@ -379,7 +379,7 @@ async function main() {
         departmentId: departments.find(d => d.name === 'Teknik Industri')?.id,
         facultyId: facultyTeknik.id,
         email: 'kaprodi.ti@unipas.ac.id',
-        phone: '(0921) 123465',
+        phone: '+62 812-3456-789',
         photoUrl: 'https://images.unsplash.com/photo-1556157382-97eda2d62296?w=400',
         bio: 'Doktor teknik industri dengan fokus pada optimasi sistem produksi.',
         researchInterest: 'Optimasi, Manajemen Operasional, Sistem Produksi'
@@ -393,7 +393,7 @@ async function main() {
         departmentId: departments.find(d => d.name === 'Teknik Informatika')?.id,
         facultyId: facultyTeknik.id,
         email: 'kaprodi.tif@unipas.ac.id',
-        phone: '(0921) 123466',
+        phone: '+62 812-3456-789',
         photoUrl: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400',
         bio: 'Doktor ilmu komputer dengan spesialisasi kecerdasan buatan.',
         researchInterest: 'Kecerdasan Buatan, Machine Learning, Data Science'
@@ -407,7 +407,7 @@ async function main() {
         departmentId: departments.find(d => d.name === 'Teknik Lingkungan')?.id,
         facultyId: facultyTeknik.id,
         email: 'kaprodi.tl@unipas.ac.id',
-        phone: '(0921) 123467',
+        phone: '+62 812-3456-789',
         photoUrl: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400',
         bio: 'Doktor teknik lingkungan dengan fokus pada pengelolaan sumber daya air.',
         researchInterest: 'Teknik Lingkungan, Pengelolaan Air, Limbah Industri'
@@ -421,7 +421,7 @@ async function main() {
         departmentId: departments.find(d => d.name === 'Teknik Sipil')?.id,
         facultyId: facultyTeknik.id,
         email: 'kaprodi.ts@unipas.ac.id',
-        phone: '(0921) 123468',
+        phone: '+62 812-3456-789',
         photoUrl: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400',
         bio: 'Doktor teknik sipil dengan spesialisasi rekayasa struktur.',
         researchInterest: 'Rekayasa Struktur, Material Konstruksi, Gempa'
@@ -435,7 +435,7 @@ async function main() {
         departmentId: departments.find(d => d.name === 'Akuntansi')?.id,
         facultyId: facultyEkonomi.id,
         email: 'kaprodi.akuntansi@unipas.ac.id',
-        phone: '(0921) 123469',
+        phone: '+62 812-3456-789',
         photoUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400',
         bio: 'Doktor akuntansi dengan fokus pada akuntansi keuangan dan perpajakan.',
         researchInterest: 'Akuntansi Keuangan, Perpajakan, Audit'
@@ -449,7 +449,7 @@ async function main() {
         departmentId: departments.find(d => d.name === 'Ilmu Administrasi Negara')?.id,
         facultyId: facultyFisip.id,
         email: 'kaprodi.ian@unipas.ac.id',
-        phone: '(0921) 123470',
+        phone: '+62 812-3456-789',
         photoUrl: 'https://images.unsplash.com/photo-1557862921-37829c790f19?w=400',
         bio: 'Doktor administrasi publik dengan fokus pada reformasi birokrasi.',
         researchInterest: 'Administrasi Publik, Reformasi Birokrasi, Kebijakan Publik'
@@ -463,7 +463,7 @@ async function main() {
         departmentId: departments.find(d => d.name === 'Pendidikan Bahasa Inggris')?.id,
         facultyId: facultyFkip.id,
         email: 'kaprodi.pbi@unipas.ac.id',
-        phone: '(0921) 123471',
+        phone: '+62 812-3456-789',
         photoUrl: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400',
         bio: 'Doktor pendidikan bahasa dengan spesialisasi pengajaran bahasa Inggris.',
         researchInterest: 'Pengajaran Bahasa Inggris, Linguistik, Literasi'
@@ -477,7 +477,7 @@ async function main() {
         departmentId: departments.find(d => d.name === 'Pendidikan Guru Sekolah Dasar')?.id,
         facultyId: facultyFkip.id,
         email: 'kaprodi.pgsd@unipas.ac.id',
-        phone: '(0921) 123472',
+        phone: '+62 812-3456-789',
         photoUrl: 'https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=400',
         bio: 'Doktor pendidikan dasar dengan fokus pada pembelajaran anak usia dini.',
         researchInterest: 'Pendidikan Dasar, Psikologi Anak, Kurikulum SD'
@@ -486,7 +486,7 @@ async function main() {
   ])
 
   // Seed News
-  console.log('📰 Creating news...')
+  console.log('ðŸ“° Creating news...')
   await Promise.all([
     prisma.news.create({
       data: {
@@ -519,7 +519,7 @@ async function main() {
   ])
 
   // Seed Events
-  console.log('📅 Creating events...')
+  console.log('ðŸ“… Creating events...')
   await Promise.all([
     prisma.event.create({
       data: {
@@ -553,7 +553,7 @@ async function main() {
   ])
 
   // Seed Hero Sliders
-  console.log('🎨 Creating hero sliders...')
+  console.log('ðŸŽ¨ Creating hero sliders...')
   await Promise.all([
     prisma.heroSlider.create({
       data: {
@@ -591,7 +591,7 @@ async function main() {
   ])
 
   // Seed Videos
-  console.log('🎥 Creating videos...')
+  console.log('ðŸŽ¥ Creating videos...')
   
   await Promise.all([
     prisma.video.create({
@@ -675,7 +675,7 @@ async function main() {
   ])
 
   // Seed Journals
-  console.log('📚 Creating journals...')
+  console.log('ðŸ“š Creating journals...')
   
   await Promise.all([
     prisma.journal.create({
@@ -782,13 +782,13 @@ async function main() {
     })
   ])
 
-  console.log('✅ Database seeding completed successfully!')
-  console.log(`📊 Created ${6} faculties, ${11} departments, ${2} news, ${2} events, ${3} hero sliders, ${6} videos, and ${4} journals`)
+  console.log('âœ… Database seeding completed successfully!')
+  console.log(`ðŸ“Š Created ${6} faculties, ${11} departments, ${2} news, ${2} events, ${3} hero sliders, ${6} videos, and ${4} journals`)
 }
 
 main()
   .catch((e) => {
-    console.error('❌ Error seeding database:', e)
+    console.error('âŒ Error seeding database:', e)
     process.exit(1)
   })
   .finally(async () => {

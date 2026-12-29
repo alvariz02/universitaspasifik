@@ -68,42 +68,42 @@ export default async function AdminDashboard() {
       title: 'Total Berita',
       value: stats.newsCount,
       icon: Newspaper,
-      color: 'bg-blue-500',
+      color: 'bg-unipas-primary/10',
       href: '/admin/news'
     },
     {
       title: 'Total Event',
       value: stats.eventsCount,
       icon: Calendar,
-      color: 'bg-green-500',
+      color: 'bg-unipas-primary/10',
       href: '/admin/events'
     },
     {
       title: 'Total Pengumuman',
       value: stats.announcementsCount,
       icon: Bell,
-      color: 'bg-yellow-500',
+      color: 'bg-unipas-primary/10',
       href: '/admin/announcements'
     },
     {
       title: 'Total Fakultas',
       value: stats.facultiesCount,
       icon: Building2,
-      color: 'bg-purple-500',
+      color: 'bg-unipas-primary/10',
       href: '/admin/faculties'
     },
     {
       title: 'Total Prestasi',
       value: stats.achievementsCount,
       icon: Trophy,
-      color: 'bg-orange-500',
+      color: 'bg-unipas-primary/10',
       href: '/admin/achievements'
     },
     {
       title: 'Total Galeri',
       value: stats.galleriesCount,
       icon: ImageIcon,
-      color: 'bg-pink-500',
+      color: 'bg-unipas-primary/10',
       href: '/admin/galleries'
     }
   ]
@@ -132,16 +132,16 @@ export default async function AdminDashboard() {
         </div>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           {cards.map((card, index) => (
             <Link key={index} href={card.href}>
-              <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+              <Card className="site-card cursor-pointer transition-colors hover:border-unipas-primary/40 hover:bg-slate-50">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">
                     {card.title}
                   </CardTitle>
                   <div className={`p-2 rounded-full ${card.color}`}>
-                    <card.icon className="h-4 w-4 text-white" />
+                    <card.icon className="h-4 w-4 text-unipas-primary" />
                   </div>
                 </CardHeader>
                 <CardContent>

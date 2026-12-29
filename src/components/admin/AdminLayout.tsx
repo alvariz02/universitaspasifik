@@ -90,9 +90,9 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   }
 
   return (
-    <div className="min-h-screen bg-unipas-muted overflow-x-hidden">
+    <div className="admin-shell min-h-screen bg-unipas-muted overflow-x-hidden">
       {/* Mobile header */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-linear-to-r from-unipas-primary to-unipas-accent text-white px-4 py-3 flex items-center justify-between h-16">
+      <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-unipas-primary text-white px-4 py-3 flex items-center justify-between h-16">
         <Link href="/" className="flex items-center gap-2">
           <div className="h-8 w-8 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center">
             <span className="text-white font-bold text-sm">UP</span>
@@ -115,7 +115,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         {/* Sidebar */}
         <aside
           className={
-            `fixed left-0 top-16 lg:top-0 z-50 h-[calc(100vh-64px)] lg:h-screen w-72 bg-linear-to-b from-unipas-primary to-unipas-accent text-white transform transition-transform duration-300 ease-in-out overflow-y-auto ` +
+            `fixed left-0 top-16 lg:top-0 z-50 h-[calc(100vh-64px)] lg:h-screen w-72 bg-unipas-primary text-white transform transition-transform duration-300 ease-in-out overflow-y-auto ` +
             (sidebarOpen ? 'translate-x-0 lg:w-72' : '-translate-x-full lg:translate-x-0 lg:w-20')
           }
         >
@@ -151,7 +151,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                   title={item.name}
                   className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 whitespace-nowrap ${
                     isActive
-                      ? 'bg-white/20 text-white font-medium shadow-lg backdrop-blur-sm'
+                      ? 'bg-white/15 text-white font-medium'
                       : 'text-white/70 hover:bg-white/10 hover:text-white'
                   }`}
                 >
